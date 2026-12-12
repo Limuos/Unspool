@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unspool</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header><h1>Unspool</h1><svg viewBox="0 0 300 20" aria-hidden="true"><path d="M0 12C40-4 70 24 110 10s50-8 60 2-22 12-12-2 60 6 142 0"/></svg></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<script src="store.js"></script>
+<script src="feed.js"></script>
+<script src="record.js"></script>
+<script src="communities.js"></script>
+<script src="collection.js"></script>
+<script>
+let cleanup;
+async function route(){
+  const key = TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'feed';
+  if (cleanup) cleanup();
+  nav.innerHTML = Object.entries(TABS).map(([k,t]) => `<a href="#${k}" class="${k===key?'on':''}">${t.label}</a>`).join('');
+  view.innerHTML = '';
+  const el = view.appendChild(document.createElement('section'));
+  cleanup = await TABS[key].render(el);
+}
+addEventListener('hashchange', route); route();
+</script>
+</body></html>
